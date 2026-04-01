@@ -1,0 +1,13 @@
+services:
+  file-classifier:
+    build:
+      context: ./tool
+    container_name: file-classifier
+    platform: linux/amd64
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./tool/test_files:/app/test_files
+    network_mode: host
+    restart: "no"

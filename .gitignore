@@ -1,0 +1,58 @@
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+*.whl
+pip-log.txt
+pip-delete-this-directory.txt
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# ==================== PyQt / Qt ====================
+*.qmlc
+*.jsc
+moc_*.cpp
+ui_*.py
+qrc_*.py
+
+# ==================== IDE ====================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.settings/
+.classpath
+
+# ==================== OS ====================
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+._*
+
+# ==================== Logs ====================
+*.log
+logs/
+
+# ==================== Misc ====================
+*.bak
+*.tmp
+*.temp
+.env
+.env.local
+node_modules/
+
+# ==================== 测试分类产生的子文件夹 ====================
+tool/test_files/*/
