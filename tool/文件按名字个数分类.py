@@ -776,6 +776,19 @@ class MainWindow(QMainWindow):
 
                 filepath = os.path.join(src_folder, filename)
 
+                # 检查文件类型
+                file_ext = os.path.splitext(filename)[1].lower()
+                type_match = False
+                if extensions == ["*"]:
+                    type_match = True
+                else:
+                    for ext in extensions:
+                        if file_ext == ext.lower():
+                            type_match = True
+                            break
+                if not type_match:
+                    continue
+
                 # 生成目标文件夹名（先用文件名前缀计算）
                 name_without_ext = os.path.splitext(filename)[0]
                 parts = name_without_ext.split(separator)
@@ -808,7 +821,7 @@ class MainWindow(QMainWindow):
                 # 生成目标文件夹名
                 try:
                     folder_name = folder_fmt.format(
-                        count=separator,
+                        count=name_count,
                         condition=condition_desc
                     )
                 except (KeyError, IndexError):
